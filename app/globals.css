@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* =========================================================
+   AI用語集サイト — デザインシステム
+   ダークモード(デフォルト) / ライトモード切替対応
+   ========================================================= */
+
+@theme {
+  --font-sans: var(--font-noto-sans-jp), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* テーマ変数: data-theme属性で切替 */
+:root,
+:root[data-theme="dark"] {
+  --bg: #0d0f14;
+  --surface: #161b27;
+  --surface-hover: #1c2335;
+  --border: #252d3d;
+  --text-primary: #e8edf5;
+  --text-muted: #6b7a99;
+  --accent: #3b82f6;
+  --accent-glow: #1d4ed8;
+  --beginner: #10b981;
+  --intermediate: #f59e0b;
+  --advanced: #ef4444;
+  --grid-line: rgba(59, 130, 246, 0.04);
+}
+
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-glow: #3b82f6;
+  --beginner: #059669;
+  --intermediate: #d97706;
+  --advanced: #dc2626;
+  --grid-line: rgba(37, 99, 235, 0.05);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-glow: var(--accent-glow);
+  --color-beginner: var(--beginner);
+  --color-intermediate: var(--intermediate);
+  --color-advanced: var(--advanced);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+ruby rt {
+  font-size: 0.55em;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+.glow-accent {
+  box-shadow: 0 0 24px -6px var(--accent-glow);
+}
+.text-glow {
+  text-shadow: 0 0 18px var(--accent-glow);
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease both;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
